@@ -1,0 +1,1274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Akanksha Anand — IT Integrated Design</title>
+<link rel="icon" type="image/png" href="favicon.png">
+
+<style>
+/* ─── FONTS ─── */
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: normal;
+  font-weight: 300 500;
+  font-display: swap;
+  src: url("fonts/cormorant-garamond-v21-latin-regular.woff2") format("woff2");
+}
+@font-face {
+  font-family: 'DM Sans';
+  font-style: normal;
+  font-weight: 300 500;
+  font-display: swap;
+  src: url("fonts/dm-sans-v17-latin-regular.woff2") format("woff2");
+}
+
+/* ─── TOKENS ─── */
+:root {
+  --bg: #F5F2ED;
+  --bg-card: #FEFCF9;
+  --ink: #1A1714;
+  --ink-soft: #6B6460;
+  --ink-faint: #C4BFB8;
+  --accent: #B85C38;
+  --accent-light: #F0E8E2;
+  --gold: #C9A96E;
+  --border: #E8E2DA;
+  --nav-h: 68px;
+  --serif: 'Cormorant Garamond', Georgia, serif;
+  --sans: 'DM Sans', system-ui, sans-serif;
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-io: cubic-bezier(0.45, 0, 0.55, 1);
+}
+
+/* ─── RESET ─── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 16px; scroll-behavior: smooth; }
+body { font-family: var(--sans); background: var(--bg); color: var(--ink); line-height: 1.6; overflow-x: hidden; }
+img { display: block; width: 100%; object-fit: cover; }
+a { color: inherit; text-decoration: none; }
+ul { list-style: none; }
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--ink-faint); border-radius: 2px; }
+
+/* ─── NAV ─── */
+#nav {
+  position: fixed; top: 0; left: 0; right: 0;
+  height: var(--nav-h);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 5vw; z-index: 100;
+  transition: background 0.4s var(--ease-io), box-shadow 0.4s;
+}
+#nav.scrolled {
+  background: rgba(245,242,237,0.88);
+  backdrop-filter: blur(16px);
+  box-shadow: 0 1px 0 var(--border);
+}
+.nav-logo {
+  font-family: var(--serif); font-size: 1.15rem; font-weight: 400; letter-spacing: 0.02em;
+  opacity: 0; transform: translateY(-8px);
+  animation: fadeDown 0.8s 0.2s var(--ease-expo) forwards;
+}
+.nav-links {
+  display: flex; gap: 2.5rem;
+  opacity: 0; transform: translateY(-8px);
+  animation: fadeDown 0.8s 0.35s var(--ease-expo) forwards;
+}
+.nav-links a {
+  font-size: 0.78rem; font-weight: 400; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--ink-soft);
+  transition: color 0.25s; position: relative;
+}
+.nav-links a::after {
+  content: ''; position: absolute; bottom: -2px; left: 0;
+  width: 0; height: 1px; background: var(--accent);
+  transition: width 0.3s var(--ease-expo);
+}
+.nav-links a:hover { color: var(--ink); }
+.nav-links a:hover::after { width: 100%; }
+
+/* ─── HERO ─── */
+#hero {
+  min-height: 100svh;
+  display: flex; flex-direction: column; justify-content: flex-end;
+  padding: 0 5vw 8vh; position: relative; overflow: hidden;
+}
+.hero-bg-line {
+  position: absolute; top: 0; right: 10vw;
+  width: 1px; height: 0; background: var(--border);
+  animation: growLine 1.4s 0.6s var(--ease-expo) forwards;
+}
+.hero-number {
+  font-family: var(--serif); font-size: clamp(28vw, 36vw, 42vw);
+  font-weight: 300; color: transparent;
+  -webkit-text-stroke: 1px var(--border);
+  position: absolute; right: -2vw; top: -4vh;
+  line-height: 0.9; user-select: none; pointer-events: none;
+  opacity: 0; animation: fadeIn 1.2s 0.4s ease forwards;
+}
+.hero-eyebrow {
+  font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--accent); margin-bottom: 1.5rem;
+  opacity: 0; transform: translateY(16px);
+  animation: fadeUp 0.8s 0.5s var(--ease-expo) forwards;
+}
+.hero-name {
+  font-family: var(--serif);
+  font-size: clamp(3.2rem, 8.5vw, 8.5rem);
+  font-weight: 300; line-height: 0.95; letter-spacing: -0.01em; margin-bottom: 2rem;
+}
+.hero-name .word { display: inline-block; overflow: hidden; }
+.hero-name .word span {
+  display: inline-block; opacity: 0; transform: translateY(100%);
+}
+.hero-name .word:nth-child(1) span { animation: slideUp 0.9s 0.6s var(--ease-expo) forwards; }
+.hero-name .word:nth-child(2) span { animation: slideUp 0.9s 0.72s var(--ease-expo) forwards; }
+.hero-name .word:nth-child(3) span { animation: slideUp 0.9s 0.84s var(--ease-expo) forwards; }
+.hero-bio {
+  max-width: 520px; font-size: 1.05rem; color: var(--ink-soft);
+  font-weight: 300; line-height: 1.75;
+  opacity: 0; transform: translateY(16px);
+  animation: fadeUp 0.8s 1s var(--ease-expo) forwards;
+}
+.hero-scroll {
+  position: absolute; bottom: 5vh; right: 5vw;
+  display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+  font-size: 0.68rem; letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--ink-faint); opacity: 0;
+  animation: fadeIn 1s 1.4s ease forwards;
+}
+.scroll-line {
+  width: 1px; height: 48px;
+  background: linear-gradient(to bottom, var(--ink-faint), transparent);
+  animation: pulse 2s 1.4s ease-in-out infinite;
+}
+
+/* ─── SECTIONS ─── */
+section { padding: 10vh 5vw; }
+.section-label {
+  font-size: 0.68rem; letter-spacing: 0.22em; text-transform: uppercase;
+  color: var(--accent); margin-bottom: 1rem;
+}
+.section-heading {
+  font-family: var(--serif); font-size: clamp(2rem, 4vw, 3.5rem);
+  font-weight: 300; line-height: 1.1; margin-bottom: 1.5rem;
+}
+.reveal {
+  opacity: 0; transform: translateY(28px);
+  transition: opacity 0.8s var(--ease-expo), transform 0.8s var(--ease-expo);
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+/* ─── ABOUT ─── */
+#about {
+  border-top: 1px solid var(--border);
+  display: grid; grid-template-columns: 1fr 1.4fr; gap: 6vw; align-items: center;
+}
+.about-photo-wrap { position: relative; }
+.about-photo {
+  width: 100%; aspect-ratio: 3/4; background: var(--accent-light);
+  border-radius: 2px; overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
+}
+.about-photo img { width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+.about-photo-placeholder { font-family: var(--serif); font-size: 5rem; color: var(--ink-faint); font-weight: 300; }
+.about-frame {
+  position: absolute; top: 12px; left: 12px; right: -12px; bottom: -12px;
+  border: 1px solid var(--border); border-radius: 2px; z-index: -1;
+}
+.about-text p { font-size: 1.05rem; color: var(--ink-soft); font-weight: 300; line-height: 1.85; margin-bottom: 1.4rem; }
+.about-tools { margin-top: 2.5rem; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.tool-tag {
+  padding: 0.3rem 0.9rem; border: 1px solid var(--border); border-radius: 999px;
+  font-size: 0.75rem; letter-spacing: 0.06em; color: var(--ink-soft); background: var(--bg-card);
+  transition: border-color 0.25s, color 0.25s;
+}
+.tool-tag:hover { border-color: var(--accent); color: var(--accent); }
+
+/* ─── PORTFOLIO ─── */
+#work { border-top: 1px solid var(--border); }
+.filter-bar { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 3.5rem; padding-top: 0.5rem; }
+.filter-btn {
+  padding: 0.4rem 1.1rem; border: 1px solid var(--border); border-radius: 999px;
+  font-size: 0.75rem; font-family: var(--sans); letter-spacing: 0.08em;
+  cursor: pointer; background: transparent; color: var(--ink-soft); transition: all 0.25s;
+}
+.filter-btn:hover { border-color: var(--ink); color: var(--ink); }
+.filter-btn.active { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+.portfolio-grid { columns: 3; column-gap: 1.5rem; }
+
+/* ─── PROJECT CARD ─── */
+.project-card {
+  break-inside: avoid; margin-bottom: 1.5rem; border-radius: 4px;
+  overflow: hidden; position: relative; cursor: pointer; background: var(--bg-card);
+  transition: transform 0.45s var(--ease-expo), box-shadow 0.45s var(--ease-expo);
+  opacity: 0; transform: translateY(20px);
+}
+.project-card.visible { opacity: 1; transform: translateY(0); }
+.project-card:hover { transform: translateY(-5px); box-shadow: 0 28px 72px rgba(26,23,20,0.13); }
+.project-card.hidden { display: none; }
+.card-visual {
+  width: 100%; position: relative; overflow: hidden;
+  transition: transform 0.6s var(--ease-expo);
+}
+.card-visual-inner {
+  width: 100%; height: 100%;
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--serif); font-size: 3.5rem; font-style: italic; font-weight: 300;
+  transition: transform 0.6s var(--ease-expo); position: relative; z-index: 1;
+}
+.project-card:hover .card-visual-inner { transform: scale(1.04); }
+.card-overlay {
+  position: absolute; inset: 0;
+  background: rgba(26, 23, 20, 0.82);
+  opacity: 0; display: flex; flex-direction: column; justify-content: flex-end;
+  padding: 1.5rem; transition: opacity 0.35s var(--ease-io); z-index: 2;
+}
+.project-card:hover .card-overlay { opacity: 1; }
+.overlay-tag { font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.5rem; }
+.overlay-title { font-family: var(--serif); font-size: 1.3rem; font-weight: 400; color: #fff; line-height: 1.25; margin-bottom: 0.4rem; }
+.overlay-hint { font-size: 0.72rem; color: rgba(255,255,255,0.5); letter-spacing: 0.08em; display: flex; align-items: center; gap: 0.4rem; }
+.overlay-hint svg { width: 12px; height: 12px; }
+.card-info { padding: 1rem 1.25rem 1.25rem; background: var(--bg-card); border-top: 1px solid var(--border); }
+.card-category { font-size: 0.65rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.3rem; }
+.card-title { font-family: var(--serif); font-size: 1.1rem; font-weight: 400; line-height: 1.3; }
+
+/* ─── SKILLS ─── */
+#skills { border-top: 1px solid var(--border); display: grid; grid-template-columns: 1fr 2fr; gap: 6vw; }
+.skills-list { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.skill-item {
+  padding: 1.5rem; border: 1px solid var(--border); border-radius: 4px;
+  background: var(--bg-card); transition: border-color 0.3s, transform 0.3s var(--ease-expo);
+}
+.skill-item:hover { border-color: var(--accent); transform: translateY(-2px); }
+.skill-icon { font-size: 1.4rem; margin-bottom: 0.75rem; }
+.skill-name { font-size: 0.85rem; font-weight: 500; letter-spacing: 0.04em; margin-bottom: 0.2rem; }
+.skill-type { font-size: 0.72rem; color: var(--ink-faint); letter-spacing: 0.06em; }
+
+/* ─── FOOTER ─── */
+footer {
+  border-top: 1px solid var(--border); padding: 6vh 5vw;
+  display: flex; justify-content: space-between; align-items: center; gap: 2rem; flex-wrap: wrap;
+}
+.footer-name { font-family: var(--serif); font-size: 1.5rem; font-weight: 300; }
+.footer-tagline { font-size: 0.8rem; color: var(--ink-soft); margin-top: 0.3rem; }
+.footer-links { display: flex; gap: 2rem; }
+.footer-links a { font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-soft); transition: color 0.25s; }
+.footer-links a:hover { color: var(--accent); }
+.footer-copy { width: 100%; font-size: 0.72rem; color: var(--ink-faint); margin-top: 3vh; padding-top: 2vh; border-top: 1px solid var(--border); text-align: center; }
+
+/* ═══════════════════════════════════════════════════
+   MODAL SYSTEM
+═══════════════════════════════════════════════════ */
+.modal-overlay {
+  position: fixed; inset: 0; z-index: 200;
+  background: rgba(26, 23, 20, 0.6);
+  backdrop-filter: blur(6px);
+  opacity: 0; pointer-events: none;
+  transition: opacity 0.4s var(--ease-io);
+}
+.modal-overlay.open { opacity: 1; pointer-events: all; }
+
+.modal-panel {
+  position: fixed; inset: 0; z-index: 201;
+  background: var(--bg);
+  transform: translateY(100%);
+  transition: transform 0.6s var(--ease-expo);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  display: flex; flex-direction: column;
+}
+.modal-panel.open { transform: translateY(0); }
+
+/* Modal header bar */
+.modal-bar {
+  position: sticky; top: 0;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 5vw; height: var(--nav-h);
+  background: rgba(245,242,237,0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  z-index: 10;
+}
+.modal-bar-label { font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-soft); }
+.modal-close {
+  display: flex; align-items: center; gap: 0.5rem;
+  font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--ink-soft); cursor: pointer; background: none; border: none;
+  font-family: var(--sans); transition: color 0.2s;
+  padding: 0.5rem 1rem; border-radius: 999px; border: 1px solid var(--border);
+}
+.modal-close:hover { color: var(--ink); border-color: var(--ink); }
+.modal-close-x { font-size: 1.1rem; line-height: 1; }
+
+/* Modal hero */
+.modal-hero {
+  padding: 6vh 5vw 4vh;
+  border-bottom: 1px solid var(--border);
+}
+.modal-category {
+  font-size: 0.68rem; letter-spacing: 0.22em; text-transform: uppercase;
+  color: var(--accent); margin-bottom: 1rem;
+  display: flex; align-items: center; gap: 0.75rem;
+}
+.modal-category::before {
+  content: ''; display: block; width: 24px; height: 1px; background: var(--accent);
+}
+.modal-title {
+  font-family: var(--serif);
+  font-size: clamp(2.5rem, 6vw, 6rem);
+  font-weight: 300; line-height: 1.0; letter-spacing: -0.01em;
+  margin-bottom: 2rem;
+}
+.modal-meta {
+  display: flex; gap: 3rem; flex-wrap: wrap;
+}
+.meta-item { }
+.meta-label { font-size: 0.65rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-faint); margin-bottom: 0.3rem; }
+.meta-value { font-size: 0.88rem; color: var(--ink-soft); font-weight: 300; }
+
+/* Modal body */
+.modal-body { padding: 5vh 5vw; flex: 1; }
+
+/* Write-up */
+.writeup {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 4vw;
+  margin-bottom: 6vh; padding-bottom: 5vh; border-bottom: 1px solid var(--border);
+}
+.writeup-block { }
+.writeup-label {
+  font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 0.75rem;
+}
+.writeup-text {
+  font-size: 0.95rem; color: var(--ink-soft); font-weight: 300;
+  line-height: 1.85;
+}
+
+/* Image gallery */
+.gallery-heading {
+  font-family: var(--serif); font-size: 1.5rem; font-weight: 300; font-style: italic;
+  color: var(--ink-soft); margin-bottom: 2rem;
+}
+.gallery-grid {
+  display: grid; gap: 1rem;
+}
+.gallery-grid.cols-2 { grid-template-columns: repeat(2, 1fr); }
+.gallery-grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
+.gallery-grid.cols-1 { grid-template-columns: 1fr; }
+.gallery-item {
+  border-radius: 3px; overflow: hidden; position: relative;
+  background: var(--accent-light);
+}
+.gallery-item img {
+  width: 100%; height: 100%; object-fit: cover;
+  transition: transform 0.5s var(--ease-expo);
+}
+.gallery-item:hover img { transform: scale(1.03); }
+.gallery-item .img-placeholder {
+  width: 100%; height: 100%; min-height: 200px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 0.75rem; padding: 2rem; text-align: center;
+  background: linear-gradient(145deg, var(--accent-light) 0%, var(--bg) 100%);
+}
+.img-placeholder .placeholder-path {
+  font-size: 0.7rem; font-family: monospace;
+  color: var(--ink-faint); letter-spacing: 0.04em;
+  background: var(--bg-card); padding: 0.3rem 0.6rem; border-radius: 3px;
+}
+.img-placeholder .placeholder-icon { font-size: 1.8rem; opacity: 0.4; }
+.gallery-caption {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  padding: 0.6rem 0.9rem; font-size: 0.72rem; color: rgba(255,255,255,0.8);
+  background: linear-gradient(to top, rgba(26,23,20,0.65), transparent);
+  opacity: 0; transition: opacity 0.3s;
+}
+.gallery-item:hover .gallery-caption { opacity: 1; }
+.gallery-item.wide { grid-column: span 2; }
+.gallery-item.tall { grid-row: span 2; }
+/* Aspect ratios */
+.ar-square { aspect-ratio: 1/1; }
+.ar-portrait { aspect-ratio: 3/4; }
+.ar-landscape { aspect-ratio: 16/9; }
+.ar-wide { aspect-ratio: 21/9; }
+.ar-story { aspect-ratio: 9/16; }
+.ar-4-3 { aspect-ratio: 4/3; }
+
+/* ─── LIGHTBOX ─── */
+.lightbox-overlay {
+  position: fixed; inset: 0; z-index: 300;
+  background: rgba(10, 8, 6, 0.95);
+  backdrop-filter: blur(8px);
+  opacity: 0; pointer-events: none;
+  transition: opacity 0.35s var(--ease-io);
+  display: flex; align-items: center; justify-content: center;
+  touch-action: none;
+}
+.lightbox-overlay.open { opacity: 1; pointer-events: all; }
+.lightbox-content-wrapper {
+  position: relative; width: 100vw; height: 100vh;
+  display: flex; align-items: center; justify-content: center;
+  overflow: hidden;
+}
+.lightbox-image-container {
+  transform-origin: center center;
+  transition: transform 0.1s ease-out;
+  cursor: grab;
+}
+.lightbox-image-container.dragging {
+  cursor: grabbing;
+  transition: none;
+}
+.lightbox-image {
+  max-width: 90vw; max-height: 85vh;
+  object-fit: contain;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+.lightbox-caption {
+  position: absolute; bottom: 4vh; left: 5vw; right: 5vw;
+  text-align: center; color: rgba(255,255,255,0.7);
+  font-size: 0.85rem; letter-spacing: 0.04em;
+  pointer-events: none;
+}
+.lightbox-btn {
+  position: absolute; background: rgba(255,255,255,0.1);
+  color: #fff; border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 50%; width: 48px; height: 48px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.5rem; cursor: pointer; backdrop-filter: blur(4px);
+  transition: background 0.25s, transform 0.25s var(--ease-expo);
+  z-index: 301;
+}
+.lightbox-btn:hover { background: rgba(255,255,255,0.2); transform: scale(1.05); }
+.lightbox-prev { left: 4vw; top: 50%; transform: translateY(-50%); }
+.lightbox-next { right: 4vw; top: 50%; transform: translateY(-50%); }
+.lightbox-prev:hover { transform: translateY(-50%) scale(1.05); }
+.lightbox-next:hover { transform: translateY(-50%) scale(1.05); }
+.lightbox-close { top: 4vh; right: 4vw; font-size: 1.2rem; }
+
+/* ─── KEYFRAMES ─── */
+@keyframes fadeDown { to { opacity: 1; transform: translateY(0); } }
+@keyframes fadeUp   { to { opacity: 1; transform: translateY(0); } }
+@keyframes fadeIn   { to { opacity: 1; } }
+@keyframes slideUp  { to { opacity: 1; transform: translateY(0); } }
+@keyframes growLine { to { height: 100%; } }
+@keyframes pulse { 0%,100% { opacity: 0.4; } 50% { opacity: 1; } }
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 1024px) {
+  .portfolio-grid { columns: 2; }
+  .writeup { grid-template-columns: 1fr; gap: 2rem; }
+  .gallery-grid.cols-3 { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 768px) {
+  #about { grid-template-columns: 1fr; }
+  .about-frame { display: none; }
+  .portfolio-grid { columns: 1; }
+  #skills { grid-template-columns: 1fr; }
+  .skills-list { grid-template-columns: 1fr 1fr; }
+  .nav-links { gap: 1.2rem; }
+  .modal-meta { gap: 1.5rem; }
+  .gallery-grid.cols-2, .gallery-grid.cols-3 { grid-template-columns: 1fr; }
+  .gallery-item.wide { grid-column: span 1; }
+}
+@media (max-width: 480px) {
+  .nav-links a:not(:last-child) { display: none; }
+  .skills-list { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- ══ NAV ══ -->
+<nav id="nav">
+  <a href="#" class="nav-logo">Akanksha Anand</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#work">Work</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="mailto:akku79036@gmail.com">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- ══ HERO ══ -->
+<section id="hero">
+  <div class="hero-bg-line"></div>
+  <div class="hero-number" aria-hidden="true">A</div>
+  <p class="hero-eyebrow">IT Integrated Design · Multidisciplinary Artist</p>
+  <h1 class="hero-name">
+    <span class="word"><span>Akanksha</span></span>
+    <span class="word"><span>&nbsp;</span></span>
+    <span class="word"><span>Anand</span></span>
+  </h1>
+  <p class="hero-bio">A multidisciplinary artist who bridges handcraft and digital tools — building visual experiences that feel simple, thoughtful, and deeply human.</p>
+  <div class="hero-scroll" aria-hidden="true">
+    <div class="scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- ══ ABOUT ══ -->
+<section id="about">
+  <div class="about-photo-wrap reveal">
+    <div class="about-photo">
+      <img src="images/akanksha-anand.jpg" alt="Akanksha Anand"
+           onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+      <span class="about-photo-placeholder" style="display:none">A·A</span>
+    </div>
+    <div class="about-frame"></div>
+  </div>
+  <div class="about-content">
+    <p class="section-label reveal">About</p>
+    <h2 class="section-heading reveal">Patterns, people<br><em>&amp; pixels.</em></h2>
+    <div class="reveal" style="transition-delay:0.12s">
+      <p class="about-text">I'm a multidisciplinary artist who loves exploring new ways to create. From traditional hand-made crafts to digital tools like Illustrator, Photoshop, and Figma, my journey has always been about understanding patterns and people.</p>
+      <p class="about-text">I'm seeking a deeper understanding of New Media and Interaction Design. I want to use my creative background to build digital experiences that feel simple, thoughtful, and deeply human. I'm eager to keep learning, testing new ideas, and finding ways that technology can truly help us connect.</p>
+    </div>
+    <div class="about-tools reveal" style="transition-delay:0.2s">
+      <span class="tool-tag">Adobe Illustrator</span>
+      <span class="tool-tag">Photoshop</span>
+      <span class="tool-tag">Figma</span>
+      <span class="tool-tag">Traditional Illustration</span>
+      <span class="tool-tag">Brand Identity</span>
+      <span class="tool-tag">UI Design</span>
+      <span class="tool-tag">Packaging</span>
+      <span class="tool-tag">Advertising</span>
+    </div>
+  </div>
+</section>
+
+<!-- ══ WORK ══ -->
+<section id="work">
+  <div class="reveal">
+    <p class="section-label">Selected Work</p>
+    <h2 class="section-heading">Projects &amp; campaigns<br><em>across mediums.</em></h2>
+  </div>
+  <div class="filter-bar reveal" style="transition-delay:0.1s">
+    <button class="filter-btn active" data-filter="all">All</button>
+    <button class="filter-btn" data-filter="illustration">Illustration</button>
+    <button class="filter-btn" data-filter="advertising">Advertising</button>
+    <button class="filter-btn" data-filter="branding">Branding</button>
+    <button class="filter-btn" data-filter="ui-ux">UI / UX</button>
+    <button class="filter-btn" data-filter="packaging">Packaging</button>
+    <button class="filter-btn" data-filter="traditional">Traditional Art</button>
+  </div>
+
+  <div class="portfolio-grid" id="portfolioGrid">
+    <article class="project-card" data-category="illustration" data-project="chumbak-illustrations">
+      <div class="card-visual" style="height:300px;background:linear-gradient(135deg,#E8C97A,#D4885A 50%,#3D8B8B)">
+        <div class="card-visual-inner" style="color:rgba(255,255,255,0.4)">Spaces that speak</div>
+        <div class="card-overlay"><span class="overlay-tag">Illustration</span><div class="overlay-title">Chumbak Room Illustrations</div><p class="overlay-hint"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1a7 7 0 100 14A7 7 0 008 1zm.75 3.5v3.19l2.28 2.28-1.06 1.06-2.5-2.5A.75.75 0 017.25 8V4.5h1.5z"/></svg>View Project</p></div>
+      </div>
+      <div class="card-info"><p class="card-category">Illustration · Digital</p><p class="card-title">Chumbak Room Illustrations</p></div>
+    </article>
+
+    <article class="project-card" data-category="advertising" data-project="zomato">
+      <div class="card-visual" style="height:360px;background:linear-gradient(160deg,#C41230,#1A1714 60%,#C41230)">
+        <div class="card-visual-inner" style="color:rgba(255,255,255,0.3);font-size:5rem">#</div>
+        <div class="card-overlay"><span class="overlay-tag">Advertising</span><div class="overlay-title">Zomato — #MemoriesONAPlate</div><p class="overlay-hint"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1a7 7 0 100 14A7 7 0 008 1zm.75 3.5v3.19l2.28 2.28-1.06 1.06-2.5-2.5A.75.75 0 017.25 8V4.5h1.5z"/></svg>View Project</p></div>
+      </div>
+      <div class="card-info"><p class="card-category">Advertising · Campaign</p><p class="card-title">#MemoriesONAPlate — Zomato</p></div>
+    </article>
+
+    <article class="project-card" data-category="branding" data-project="pawkie">
+      <div class="card-visual" style="height:280px;background:linear-gradient(135deg,#7B2FBE,#F472B6 60%,#FCD34D)">
+        <div class="card-visual-inner" style="color:rgba(255,255,255,0.4);font-size:3.5rem;font-style:italic">Pawkie</div>
+        <div class="card-overlay"><span class="overlay-tag">Branding</span><div class="overlay-title">Pawkie — Brand Identity</div><p class="overlay-hint"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1a7 7 0 100 14A7 7 0 008 1zm.75 3.5v3.19l2.28 2.28-1.06 1.06-2.5-2.5A.75.75 0 017.25 8V4.5h1.5z"/></svg>View Project</p></div>
+      </div>
+      <div class="card-info"><p class="card-category">Branding · Brand Identity</p><p class="card-title">Pawkie Pet Brand</p></div>
+    </article>
+
+    <article class="project-card" data-category="ui-ux" data-project="dabba-garam">
+      <div class="card-visual" style="height:320px;background:linear-gradient(150deg,#F97316,#78350F 70%,#FEF3C7)">
+        <div class="card-visual-inner" style="color:rgba(255,255,255,0.12)">UI</div>
+        <div class="card-overlay"><span class="overlay-tag">UI / UX</span><div class="overlay-title">Dabba Garam — Website Redesign</div><p class="overlay-hint"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1a7 7 0 100 14A7 7 0 008 1zm.75 3.5v3.19l2.28 2.28-1.06 1.06-2.5-2.5A.75.75 0 017.25 8V4.5h1.5z"/></svg>View Project</p></div>
+      </div>
+      <div class="card-info"><p class="card-category">UI / UX · Web Design</p><p class="card-title">Dabba Garam Website</p></div>
+    </article>
+
+    <article class="project-card" data-category="ui-ux" data-project="mobile-ux">
+      <div class="card-visual" style="height:350px;background:linear-gradient(160deg,#14532D,#166534 60%,#FEF08A)">
+        <div class="card-visual-inner" style="color:rgba(255,255,255,0.4);font-size:2rem;letter-spacing:0.05em">UX</div>
+        <div class="card-overlay"><span class="overlay-tag">UI / UX</span><div class="overlay-title">Dabba Garam — App UX</div><p class="overlay-hint"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1a7 7 0 100 14A7 7 0 008 1zm.75 3.5v3.19l2.28 2.28-1.06 1.06-2.5-2.5A.75.75 0 017.25 8V4.5h1.5z"/></svg>View Project</p></div>
+      </div>
+      <div class="card-info"><p class="card-category">UI / UX · App Design</p><p class="card-title">Dabba Garam App UX</p></div>
+    </article>
+
+    <article class="project-card" data-category="advertising" data-project="chumbak-ads">
+      <div class="card-visual" style="height:380px;background:linear-gradient(160deg,#F5F0E8,#6B9E9E 50%,#1A3A3A)">
+        <div class="card-visual-inner" style="color:rgba(255,255,255,0.5);font-size:1.1rem;padding:2rem;text-align:center">Every corner has a story</div>
+        <div class="card-overlay"><span class="overlay-tag">Advertising</span><div class="overlay-title">Chumbak Multi-Format Campaign</div><p class="overlay-hint"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1a7 7 0 100 14A7 7 0 008 1zm.75 3.5v3.19l2.28 2.28-1.06 1.06-2.5-2.5A.75.75 0 017.25 8V4.5h1.5z"/></svg>View Project</p></div>
+      </div>
+      <div class="card-info"><p class="card-category">Advertising · Multi-Platform</p><p class="card-title">Chumbak Ad Campaign</p></div>
+    </article>
+
+    <article class="project-card" data-category="packaging" data-project="bansuri">
+      <div class="card-visual" style="height:260px;background:linear-gradient(135deg,#6D28D9 33%,#16A34A 33% 66%,#F59E0B 66%)">
+        <div class="card-visual-inner" style="color:rgba(255,255,255,0.5);font-size:2.2rem;font-style:italic">Bansuri</div>
+        <div class="card-overlay"><span class="overlay-tag">Packaging</span><div class="overlay-title">Bansuri Packaging Redesign</div><p class="overlay-hint"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1a7 7 0 100 14A7 7 0 008 1zm.75 3.5v3.19l2.28 2.28-1.06 1.06-2.5-2.5A.75.75 0 017.25 8V4.5h1.5z"/></svg>View Project</p></div>
+      </div>
+      <div class="card-info"><p class="card-category">Packaging · Product Design</p><p class="card-title">Bansuri Agarbatti Packaging</p></div>
+    </article>
+
+    <article class="project-card" data-category="branding" data-project="utthan">
+      <div class="card-visual" style="height:340px;background:linear-gradient(150deg,#002D3F,#1E3A5F 50%,#F8B84B)">
+        <div class="card-visual-inner" style="color:rgba(255,255,255,0.4);font-size:0.85rem;text-align:center;padding:2rem;letter-spacing:0.12em;text-transform:uppercase">Towards A Brighter Future</div>
+        <div class="card-overlay"><span class="overlay-tag">Branding</span><div class="overlay-title">Utthan Kranti Sansthan</div><p class="overlay-hint"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1a7 7 0 100 14A7 7 0 008 1zm.75 3.5v3.19l2.28 2.28-1.06 1.06-2.5-2.5A.75.75 0 017.25 8V4.5h1.5z"/></svg>View Project</p></div>
+      </div>
+      <div class="card-info"><p class="card-category">Branding · NGO Identity</p><p class="card-title">Utthan Kranti Sansthan</p></div>
+    </article>
+
+    <article class="project-card" data-category="illustration" data-project="food-wastage">
+      <div class="card-visual" style="height:300px;background:linear-gradient(160deg,#78350F,#92400E 40%,#1C1917)">
+        <div class="card-visual-inner" style="color:rgba(255,255,255,0.5);font-size:1rem;max-width:70%;text-align:center">Appeal to Humanity</div>
+        <div class="card-overlay"><span class="overlay-tag">Sequential Art</span><div class="overlay-title">Food Wastage &amp; Poverty</div><p class="overlay-hint"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1a7 7 0 100 14A7 7 0 008 1zm.75 3.5v3.19l2.28 2.28-1.06 1.06-2.5-2.5A.75.75 0 017.25 8V4.5h1.5z"/></svg>View Project</p></div>
+      </div>
+      <div class="card-info"><p class="card-category">Illustration · Storyboard</p><p class="card-title">Food Wastage Comic</p></div>
+    </article>
+
+    <article class="project-card" data-category="advertising" data-project="chumbak-csr">
+      <div class="card-visual" style="height:320px;background:linear-gradient(150deg,#0F172A,#1E3A5F 50%,#C9A96E)">
+        <div class="card-visual-inner" style="color:rgba(255,255,255,0.4);font-size:0.85rem;text-align:center;padding:2rem">Bring Home the Timeless Charm</div>
+        <div class="card-overlay"><span class="overlay-tag">Advertising · CSR</span><div class="overlay-title">Chumbak Artisan CSR Campaign</div><p class="overlay-hint"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1a7 7 0 100 14A7 7 0 008 1zm.75 3.5v3.19l2.28 2.28-1.06 1.06-2.5-2.5A.75.75 0 017.25 8V4.5h1.5z"/></svg>View Project</p></div>
+      </div>
+      <div class="card-info"><p class="card-category">Advertising · CSR</p><p class="card-title">Chumbak Artisan Heritage CSR</p></div>
+    </article>
+
+    <article class="project-card" data-category="illustration" data-project="moon-cap">
+      <div class="card-visual" style="height:280px;background:linear-gradient(135deg,#BAE6FD,#7DD3FC 40%,#FDE68A)">
+        <div class="card-visual-inner" style="color:rgba(30,30,30,0.4);font-size:1.3rem">The Moon &amp; The Cap</div>
+        <div class="card-overlay"><span class="overlay-tag">Children's Illustration</span><div class="overlay-title">The Moon and the Cap</div><p class="overlay-hint"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1a7 7 0 100 14A7 7 0 008 1zm.75 3.5v3.19l2.28 2.28-1.06 1.06-2.5-2.5A.75.75 0 017.25 8V4.5h1.5z"/></svg>View Project</p></div>
+      </div>
+      <div class="card-info"><p class="card-category">Illustration · Storybook</p><p class="card-title">The Moon and the Cap</p></div>
+    </article>
+
+    <article class="project-card" data-category="advertising" data-project="chumbak-assets">
+      <div class="card-visual" style="height:350px;background:linear-gradient(160deg,#FEF9EE,#F8C97A 40%,#3D8B8B)">
+        <div class="card-visual-inner" style="color:rgba(26,23,20,0.7);font-size:0.95rem;letter-spacing:0.1em">#MakeItChumbak</div>
+        <div class="card-overlay"><span class="overlay-tag">Art Direction</span><div class="overlay-title">Chumbak Campaign Asset Library</div><p class="overlay-hint"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1a7 7 0 100 14A7 7 0 008 1zm.75 3.5v3.19l2.28 2.28-1.06 1.06-2.5-2.5A.75.75 0 017.25 8V4.5h1.5z"/></svg>View Project</p></div>
+      </div>
+      <div class="card-info"><p class="card-category">Advertising · Illustration</p><p class="card-title">Chumbak Campaign Assets</p></div>
+    </article>
+
+    <article class="project-card" data-category="traditional" data-project="handwork">
+      <div class="card-visual" style="height:300px;background:linear-gradient(150deg,#F5F0E8,#D6CFC4 50%,#8B7355)">
+        <div class="card-visual-inner" style="color:rgba(90,70,50,0.22);font-family:'Cormorant Garamond',serif;font-style:italic">Handwork</div>
+        <div class="card-overlay"><span class="overlay-tag">Traditional Art</span><div class="overlay-title">Handwork Portfolio</div><p class="overlay-hint"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1a7 7 0 100 14A7 7 0 008 1zm.75 3.5v3.19l2.28 2.28-1.06 1.06-2.5-2.5A.75.75 0 017.25 8V4.5h1.5z"/></svg>View Project</p></div>
+      </div>
+      <div class="card-info"><p class="card-category">Traditional Art · Drawing</p><p class="card-title">Handwork Portfolio</p></div>
+    </article>
+  </div>
+</section>
+
+<!-- ══ SKILLS ══ -->
+<section id="skills">
+  <div class="reveal">
+    <p class="section-label">Craft &amp; Tools</p>
+    <h2 class="section-heading">What I<br><em>work with.</em></h2>
+    <p style="color:var(--ink-soft);font-weight:300;margin-top:1rem;max-width:360px;font-size:0.95rem">From pixel-perfect digital tools to traditional pencil on paper — the medium is always in service of the idea.</p>
+  </div>
+  <div class="skills-list">
+    <div class="skill-item reveal" style="transition-delay:0.05s"><div class="skill-icon">✏️</div><div class="skill-name">Adobe Illustrator</div><div class="skill-type">Vector · Illustration · Brand</div></div>
+    <div class="skill-item reveal" style="transition-delay:0.10s"><div class="skill-icon">🎨</div><div class="skill-name">Adobe Photoshop</div><div class="skill-type">Photo · Compositing · Retouch</div></div>
+    <div class="skill-item reveal" style="transition-delay:0.15s"><div class="skill-icon">◻</div><div class="skill-name">Figma</div><div class="skill-type">UI Design · Prototyping · UX</div></div>
+    <div class="skill-item reveal" style="transition-delay:0.20s"><div class="skill-icon">🖊</div><div class="skill-name">Traditional Drawing</div><div class="skill-type">Pencil · Charcoal · Watercolour</div></div>
+    <div class="skill-item reveal" style="transition-delay:0.25s"><div class="skill-icon">📦</div><div class="skill-name">Packaging Design</div><div class="skill-type">Dieline · Print · Branding</div></div>
+    <div class="skill-item reveal" style="transition-delay:0.30s"><div class="skill-icon">📢</div><div class="skill-name">Advertising Design</div><div class="skill-type">Campaign · Print · Digital</div></div>
+  </div>
+</section>
+
+<!-- ══ FOOTER ══ -->
+<footer>
+  <div><p class="footer-name">Akanksha Anand</p><p class="footer-tagline">IT Integrated Design Aspirant</p></div>
+  <nav class="footer-links">
+    <a href="#about">About</a><a href="#work">Work</a><a href="#skills">Skills</a>
+    <a href="mailto:akku79036@gmail.com">Say Hello</a>
+  </nav>
+  <p class="footer-copy">© 2026 Akanksha Anand — All rights reserved.</p>
+</footer>
+
+<!-- ══ MODAL ══ -->
+<div class="modal-overlay" id="modalOverlay"></div>
+<div class="modal-panel" id="modalPanel" role="dialog" aria-modal="true">
+  <div class="modal-bar">
+    <span class="modal-bar-label" id="modalBarLabel">Project</span>
+    <button class="modal-close" id="modalClose" aria-label="Close project">
+      <span class="modal-close-x">✕</span> Close
+    </button>
+  </div>
+  <div class="modal-hero">
+    <p class="modal-category" id="modalCategory"></p>
+    <h2 class="modal-title" id="modalTitle"></h2>
+    <div class="modal-meta" id="modalMeta"></div>
+  </div>
+  <div class="modal-body">
+    <div class="writeup" id="modalWriteup"></div>
+    <p class="gallery-heading">Project images</p>
+    <div class="gallery-grid" id="modalGallery"></div>
+  </div>
+</div>
+
+<!-- ══ LIGHTBOX ══ -->
+<div class="lightbox-overlay" id="lightboxOverlay" role="dialog" aria-modal="true">
+  <button class="lightbox-btn lightbox-close" id="lightboxClose" aria-label="Close image">✕</button>
+  <button class="lightbox-btn lightbox-prev" id="lightboxPrev" aria-label="Previous image">‹</button>
+  <button class="lightbox-btn lightbox-next" id="lightboxNext" aria-label="Next image">›</button>
+  <div class="lightbox-content-wrapper" id="lightboxWrapper">
+    <div class="lightbox-image-container" id="lightboxImageContainer">
+      <img class="lightbox-image" id="lightboxImage" src="" alt="">
+    </div>
+    <div class="lightbox-caption" id="lightboxCaption"></div>
+  </div>
+</div>
+
+<script>
+/* ═══════════════ PROJECT DATA ═══════════════ */
+const PROJECTS = {
+
+  'chumbak-illustrations': {
+    title: 'Chumbak Room Illustrations',
+    category: 'Illustration · Digital',
+    year: '2024', tools: 'Adobe Illustrator', type: 'Campaign Illustration',
+    brief: `Chumbak needed a visual language to promote their home décor line for the #MakeItChumbak digital campaign. The goal was to show real-feeling, lived-in spaces styled entirely with Chumbak products — without making the spaces feel like a showroom.`,
+    approach: `Nine distinct room types were illustrated — a kitchen shelf, hallway, bookcase, living corner, study desk, dressing nook, dark accent wall, Mughal archway display, and a floral entryway. Each scene embedded Chumbak's signature characters and products (the owl, the Rajasthani women, hand-painted ceramics, patterned cushions) naturally into the architecture. A unified flat-illustration style with rich, saturated palettes made each room feel both aspirational and intimate. The assets were then adapted into a horizontal web banner ("Stop Walking Past It, Start Styling It") and a square Instagram post ("Guests Notice, Family Feels It, You Live It").`,
+    outcome: `A library of 9 fully illustrated interiors plus 2 adapted marketing formats. The campaign gave Chumbak a warm, story-led visual presence across digital channels, with each room acting as a self-contained narrative about styling forgotten corners of the home.`,
+    cols: 3,
+    images: [
+      { src:'images/chumbak-illustrations/room-01.jpg', caption:'Kitchen shelf vignette', ar:'ar-square' },
+      { src:'images/chumbak-illustrations/room-02.jpg', caption:'Hallway with armchair', ar:'ar-square' },
+      { src:'images/chumbak-illustrations/room-03.jpg', caption:'Bookcase in teal', ar:'ar-square' },
+      { src:'images/chumbak-illustrations/room-04.jpg', caption:'Living corner, warm yellow', ar:'ar-square' },
+      { src:'images/chumbak-illustrations/room-05.jpg', caption:'Study desk scene', ar:'ar-square' },
+      { src:'images/chumbak-illustrations/room-06.jpg', caption:'Dressing room in pink', ar:'ar-square' },
+      { src:'images/chumbak-illustrations/room-07.jpg', caption:'Dark accent wall', ar:'ar-square' },
+      { src:'images/chumbak-illustrations/room-08.jpg', caption:'Mughal arch display', ar:'ar-square' },
+      { src:'images/chumbak-illustrations/room-09.jpg', caption:'Floral entryway', ar:'ar-square' },
+    ]
+  },
+  
+  'chumbak-ads': {
+    title: 'Chumbak Multi-Format Ad Campaign',
+    category: 'Advertising · Multi-Platform',
+    year: '2024', tools: 'Adobe Illustrator · Photoshop', type: 'Print & Digital Advertising',
+    brief: `Extend the #MakeItChumbak campaign across traditional print and social media advertising. The brief required a consistent visual identity that could flex between portrait magazine spreads, horizontal newspaper ads, Facebook feed posts, and Instagram Stories — all anchored by a narrative-led copywriting approach.`,
+    approach: `A tagline system was developed that positioned every corner of the home as a personality waiting to be expressed: "Even Quiet Corners Have Something to Say," "Your Best Ideas Deserve a Beautiful Desk," "First Impressions Start at Your Own Door," and "Every Shelf Deserves a Personality, Give Yours One." Each tagline was matched to the corresponding illustrated room from the core campaign. Formats were adapted individually — magazine ads used vertical full-bleed illustrations; newspaper ads used darker, denser horizontal layouts; the Instagram Story ad used portrait framing with bold headline treatment; the Facebook feed ad used wide composition to suit the landscape-scrolling context.`,
+    outcome: `3 magazine advertisements, 1 Facebook feed advertisement, 1 Instagram Story advertisement, and 3 newspaper advertisements — all carrying a unified Chumbak voice and visual language. The campaign demonstrated how illustration-based advertising can hold its own across radically different formats.`,
+    cols: 2,
+    images: [
+      { src:'images/chumbak-ads/web-banner.jpg', caption:'Web Banner — "Stop Walking Past It"', ar:'ar-wide', wide:true, objectFit: "contain" },
+      { src:'images/chumbak-ads/instagram-post.jpg', caption:'Instagram Post — "Guests Notice, Family Feels It"', ar:'ar-square' },
+      { src:'images/chumbak-ads/magazine-01.jpg', caption:'Magazine Ad — "Even Quiet Corners"', ar:'ar-portrait' },
+      { src:'images/chumbak-ads/magazine-02.jpg', caption:'Magazine Ad — "Your Best Ideas"', ar:'ar-portrait' },
+      { src:'images/chumbak-ads/magazine-03.jpg', caption:'Magazine Ad — "First Impressions"', ar:'ar-portrait' },
+      { src:'images/chumbak-ads/facebook-feed.jpg', caption:'Facebook Feed Ad — "Every Shelf Deserves a Personality"', ar:'ar-wide', wide:true, objectFit: "contain" },
+      { src:'images/chumbak-ads/newspaper-01.jpg', caption:'Newspaper Ad — "The Secret Ingredient? A Beautiful Kitchen"', ar:'ar-square', objectFit: "contain" },
+      { src:'images/chumbak-ads/newspaper-02.jpg', caption:'Newspaper Ad — "Your Reflection Looks Better in Colour"', ar:'ar-square', objectFit: "contain" },
+      { src:'images/chumbak-ads/newspaper-03.jpg', caption:'Newspaper Ad — "Sit Back, Your Balcony Will Do the Talking"', ar:'ar-square', objectFit: "contain" },
+      { src:'images/chumbak-ads/instagram-story.jpg', caption:'Instagram Story — "Boring Corners Don\'t Live Here"', ar:'ar-story' },
+    ]
+  },
+
+  'chumbak-csr': {
+    title: 'Chumbak Artisan Heritage CSR Campaign',
+    category: 'Advertising · CSR',
+    year: '2024', tools: 'Adobe Photoshop · Illustrator', type: 'CSR Print & Digital',
+    brief: `Design a CSR-driven advertising campaign for Chumbak that raises awareness of endangered Indian craft traditions and positions Chumbak as a champion of artisan livelihoods. Each ad needed to feel premium — museum-quality — while still serving as a call to action.`,
+    approach: `Real-feeling photographic portraits of craftspeople at work were placed against near-black backgrounds, creating a dramatic gallery effect. Two-colour headlines in cyan and amber ("Bring Home the Timeless Charm of Kashmiri Wood Carving") gave each execution an immediacy that balanced reverence with commerce. Five crafts were featured: Kashmiri Wood Carving, Tanjore Art, Rajasthani Ceramics, traditional idol-making (Ganesha), and handwoven textiles. The web banners used a wider, more editorial layout with a centred headline, while the Instagram post stripped back to a clean white-on-dark format for impact.`,
+    outcome: `3 newspaper advertisements (Kashmiri Wood Carving, Tanjore Art, Rajasthani Ceramics), 2 horizontal web banners (idol-making and handwoven textiles), and 1 Instagram post. The campaign ran as a cohesive dark-palette series, each piece independently powerful but clearly part of a family.`,
+    cols: 2,
+    images: [
+      { src:'images/chumbak-csr/newspaper-wood-carving.jpg', caption:'Newspaper Ad — Kashmiri Wood Carving', ar:'ar-4-3' },
+      { src:'images/chumbak-csr/newspaper-tanjore.jpg', caption:'Newspaper Ad — Tanjore Art', ar:'ar-4-3' },
+      { src:'images/chumbak-csr/instagram-handwoven.jpg', caption:'Instagram Post — "Wrap Your Home in Heritage"', ar:'ar-square' },
+      { src:'images/chumbak-csr/newspaper-ceramics.jpg', caption:'Newspaper Ad — Rajasthani Ceramics', ar:'ar-4-3' },
+      { src:'images/chumbak-csr/web-banner-idols.jpg', caption:'Web Banner — "Bring the Divine Home, Handcrafted with Tradition"', ar:'ar-wide', wide:true, objectFit: "contain" },
+    ]
+  },
+
+  'chumbak-assets': {
+    title: 'Chumbak Campaign Asset Library',
+    category: 'Advertising · Art Direction',
+    year: '2024', tools: 'Adobe Illustrator', type: 'Illustration / Art Direction',
+    brief: `Before the room illustrations could be assembled, a complete modular library of Chumbak product illustrations was needed. The brief was to build individual, reusable assets — furniture, décor objects, plants, wall art — that could be freely composed across different room environments and ad formats.`,
+    approach: `The process began with four pencil line-sketch thumbnails of proposed room environments — a study, a dressing room, a sideboard nook, and a kitchen shelf — to plan spatial composition before committing to colour. The asset library was then illustrated individually in Adobe Illustrator: the iconic patterned armchair, floor lamp, Mughal-face cushion, fox figurine, Rajasthani woman wall art, owl art print, decorative plate, velvet ottoman, face-planter vase, hydrangea pot, dancing woman art print, and decorative floral vase with wild flowers. Each asset was designed as a transparent-background vector, making them compositable in any configuration.`,
+    outcome: `4 room composition sketches and 20+ individual product illustration assets. This library became the backbone of the entire campaign — every room illustration, ad, banner, and post drew from this shared asset pool, ensuring visual consistency across all formats.`,
+    cols: 2,
+    images: [
+      { src:'images/chumbak-assets/sketch-01.jpg', caption:'Line sketch — study room composition', ar:'ar-portrait', objectFit: "contain" },
+      { src:'images/chumbak-assets/sketch-02.jpg', caption:'Line sketch — dressing room', ar:'ar-portrait', objectFit: "contain" },
+      { src:'images/chumbak-assets/sketch-03.jpg', caption:'Line sketch — sideboard nook', ar:'ar-portrait', objectFit: "contain" },
+      { src:'images/chumbak-assets/sketch-04.jpg', caption:'Line sketch — kitchen shelf', ar:'ar-portrait', objectFit: "contain" },
+      { src:'images/chumbak-assets/asset-library.jpg', caption:'Full product illustration asset library', ar:'ar-wide', wide:true, objectFit: "contain" },
+    ]
+  },
+
+  'dabba-garam': {
+    title: 'Dabba Garam — Website Redesign',
+    category: 'UI / UX · Web Design',
+    year: '2024', tools: 'Figma', type: 'UI Design',
+    brief: `Redesign the website for Dabba Garam, a homestyle tiffin delivery service that brings fresh, home-cooked food to working professionals. The site needed to feel as warm and trustworthy as a home kitchen — not sterile like a tech-first food app — while being conversion-focused and easy to navigate.`,
+    approach: `The design began with the brand truth: "Ghar Jaisa Khana, Garam Garam" (Home-like food, piping hot). A warm orange-and-dark-brown palette was chosen to evoke the feeling of a well-seasoned kitchen. The home page opens with a bold hero — today's special dish shown front and centre — flanked by delivery assurances (30 min, fresh daily, free delivery) and customer ratings. Below, a "What Are You Craving?" category row (Veg Meals, Non-Veg, Breakfast, Snacks, Dairy, Beverages) drives immediate discovery. The "Popular Dishes Right Now" strip with photo cards and "Add" CTAs drives impulse additions. A mid-section explains the three-step process, then presents a tiered subscription plan (Basic ₹2,999/mo, Standard ₹4,999/mo, Premium ₹6,999/mo) with a clear CTA. Social proof comes from three testimonial cards. An app download CTA closes the main page. The Menu page features a live search bar, a sticky category filter sidebar, and a clean product grid with photography, ratings, and "Add" buttons.`,
+    outcome: `A three-screen website redesign — home page, mid-page (plans, testimonials, app download, footer), and menu page — with a warm, appetite-stimulating visual identity that feels authentically homemade rather than corporate.`,
+    cols: 2,
+    images: [
+      { src:'images/dabba-garam/landing page.jpg', caption:'Landing page', ar:'ar-portrait', objectFit: "contain" },
+      { src:'images/dabba-garam/website home screen.jpg', caption:'Home screen', ar:'ar-portrait', objectFit: "contain" },
+      { src:'images/dabba-garam/Login.jpg', caption:'Login page', ar:'ar-portrait', objectFit: "contain" },
+      { src:'images/dabba-garam/Menu.jpg', caption:'Menu page', ar:'ar-portrait', objectFit: "contain" },
+      { src:'images/dabba-garam/Product page.jpg', caption:'Product page', ar:'ar-portrait', objectFit: "contain" },
+      { src:'images/dabba-garam/Cart.jpg', caption:'Cart', ar:'ar-portrait', objectFit: "contain" },
+      { src:'images/dabba-garam/checkout.jpg', caption:'Checkout', ar:'ar-portrait', objectFit: "contain" }
+    ]
+  },
+
+  'mobile-ux': {
+    title: 'Dabba Garam — Mobile App UX',
+    category: 'UI / UX · App Design',
+    year: '2024', tools: 'Figma', type: 'Mobile Application',
+    brief: `Design the complete mobile app experience for Dabba Garam, translating their promise of fresh, home-cooked food into a frictionless on-the-go ordering process. The app needed to maintain the brand's warm, "Ghar Jaisa Khana" identity while providing modern conveniences like quick reordering, robust filtering for dietary preferences, and clear cart summaries.`,
+    approach: `The mobile UX design prioritized speed and visual appetite. A card-based UI was adopted, utilizing a high-contrast palette of vibrant oranges and deep greens. The user journey was mapped comprehensively: starting from an engaging flash screen, through streamlined account creation and login, to exploring the home tab with horizontal scrolling categories. Specific attention was given to edge cases and specialty menus, such as the dedicated "No Onion & Garlic Items" section. The checkout flow was optimized with clear bill summaries and multiple secure payment options, ensuring transparency and reducing cart abandonment.`,
+    outcome: `A comprehensive mobile application prototype featuring 14 distinct high-fidelity screens, encompassing the full end-to-end user journey from onboarding to payment. The interface confidently bridges the gap between traditional food warmth and modern digital utility.`,
+    cols: 3,
+    images: [
+      { src:'images/mobile-ux/Flash Screen 6.jpg', caption:'Splash sequence & onboarding', ar:'ar-story', objectFit: "contain" },
+      { src:'images/mobile-ux/Login 2.jpg', caption:'Login screen', ar:'ar-story', objectFit: "contain" },
+      { src:'images/mobile-ux/Create account 2.jpg', caption:'Account creation flow', ar:'ar-story', objectFit: "contain" },
+      { src:'images/mobile-ux/Forget Password 4.jpg', caption:'Password recovery — Mobile entry', ar:'ar-story', objectFit: "contain" },
+      { src:'images/mobile-ux/Forget Password 5.jpg', caption:'Password recovery — OTP verification', ar:'ar-story', objectFit: "contain" },
+      { src:'images/mobile-ux/Home Screen.jpg', caption:'Main home feed & categories', ar:'ar-story', objectFit: "contain" },
+      { src:'images/mobile-ux/Hf Hamburger.jpg', caption:'Navigation drawer menu', ar:'ar-story', objectFit: "contain" },
+      { src:'images/mobile-ux/No Onion & Garlic Items.jpg', caption:'Specialty category view', ar:'ar-story', objectFit: "contain" },
+      { src:'images/mobile-ux/Frame 1.jpg', caption:'Menu exploration', ar:'ar-story', objectFit: "contain" },
+      { src:'images/mobile-ux/Frame 1-1.jpg', caption:'Category selection', ar:'ar-story', objectFit: "contain" },
+      { src:'images/mobile-ux/Products Detail Screen.jpg', caption:'Detailed product view', ar:'ar-story', objectFit: "contain" },
+      { src:'images/mobile-ux/Cart Page.jpg', caption:'Shopping cart management', ar:'ar-story', objectFit: "contain" },
+      { src:'images/mobile-ux/bill summary Page.jpg', caption:'Checkout order summary', ar:'ar-story', objectFit: "contain" },
+      { src:'images/mobile-ux/Payment Screen 2.jpg', caption:'Payment gateway screen', ar:'ar-story', objectFit: "contain" }
+    ]
+  },
+
+  'pawkie': {
+    title: 'Pawkie — Brand Identity',
+    category: 'Branding · Brand Identity',
+    year: '2024', tools: 'Adobe Illustrator · Photoshop', type: 'Full Brand Identity',
+    brief: `Create a complete brand identity for Pawkie, a new pet products company targeting playful, design-aware pet owners. The name is a portmanteau of "Paw" and "Pookie" — it needed to feel expressive, joyful, and premium without being clinical or generic.`,
+    approach: `The logo exploration phase generated over 15 variations — exploring rounded playful letterforms with embedded animal motifs (paw prints, ears, tails worked into letterforms), stylised calligraphic marks, and bold bubble-type treatments. A mood board anchored the direction by referencing brands like Paws Up, Pillow Pop, and UCA Cafe — playful but curated. The final logo uses a flowing, custom wordmark with paw-print dots integrated into the letterforms. An extensive colour system was developed across purple, pink, green, yellow, and orange families — both as standalone palette options and in combination, on light and dark backgrounds. Purple was selected as the hero brand colour — confident, premium, and unusual in the pet space. The identity was then expanded into stationery (business card, letterhead, envelope), and a comprehensive merchandise suite: pet ID tag, mug, popsocket, tote bag, feeding mat, pet bowl, hoodie, and baseball cap.`,
+    outcome: `A complete, rollout-ready brand identity — final logo, colour system documentation, full stationery suite, and 10+ merchandise mockups. The brand feels like something you'd find in a boutique pet store, not a chain.`,
+    cols: 2,
+    images: [
+      { src:'images/pawkie/logo-explorations.jpg', caption:'15+ logo explorations and lettering studies', ar:'ar-wide', wide:true, objectFit: "contain" },
+      { src:'images/pawkie/colour-system.jpg', caption:'Full colour variation system', ar:'ar-square', objectFit: "contain" },
+      { src:'images/pawkie/mood-board.jpg', caption:'Brand mood board — root words: Paw + Pookie', ar:'ar-portrait', objectFit: "contain" },
+      { src:'images/pawkie/final-logo.jpg', caption:'Final logo on paw-print pattern background', ar:'ar-landscape', wide:true, objectFit: "contain" },
+      { src:'images/pawkie/stationery.jpg', caption:'Stationery suite — business card, letterhead, envelope', ar:'ar-square', objectFit: "contain" },
+      { src:'images/pawkie/pet-tag.jpg', caption:'Pet ID tag mockup', ar:'ar-square', objectFit: "contain" },
+      { src:'images/pawkie/mug.jpg', caption:'Branded mug', ar:'ar-square', objectFit: "contain" },
+      { src:'images/pawkie/popsocket.jpg', caption:'Popsocket', ar:'ar-square', objectFit: "contain" },
+      { src:'images/pawkie/tote.jpg', caption:'Canvas tote bag', ar:'ar-square', objectFit: "contain" },
+      { src:'images/pawkie/hoodie.jpg', caption:'Branded hoodie in lavender', ar:'ar-portrait', objectFit: "contain" },
+      { src:'images/pawkie/pet-bowl.jpg', caption:'Pet bowl — elevated orange design', ar:'ar-landscape', objectFit: "contain" },
+      { src:'images/pawkie/cap.jpg', caption:'Baseball cap — purple & amber', ar:'ar-landscape', objectFit: "contain" },
+      { src:'images/pawkie/feeding-mat.jpg', caption:'Feeding mat with illustrated cat characters', ar:'ar-landscape', wide:true, objectFit: "contain" },
+    ]
+  },
+
+  'bansuri': {
+    title: 'Bansuri Agarbatti — Packaging Redesign',
+    category: 'Packaging · Product Design',
+    year: '2024', tools: 'Adobe Illustrator', type: 'Print Packaging',
+    brief: `Redesign the packaging for Bansuri agarbatti (incense sticks) to feel premium, fragrance-expressive, and shelf-standout across three scent variants — Lavender, Pineapple, and Champa. The packaging needed to communicate fragrance identity at a glance and feel elevated in a crowded shelf environment.`,
+    approach: `Each variant received its own signature colour system drawn directly from the fragrance's source material: deep violet for Lavender, vivid green for Pineapple, and warm amber for Champa. The brand name "Bansuri" was set in large, confident stacked typography dominating the main front panel — giving it immediate shelf presence. The secondary panels featured botanical illustration elements (lavender sprigs, pineapple slices, champa blossoms) scattered across a white field, balancing the bold primary face with something more delicate and sensory. The Bansuri logo and "Symbol of Quality" badge were retained for brand continuity. All three variants were developed as complete print-ready dieline layouts, including front, back, side gussets, and tuck flaps with barcode placement.`,
+    outcome: `Three complete packaging designs — Lavender (violet), Pineapple (green), Champa (amber) — each with full dieline, all panels designed, print-production ready.`,
+    cols: 3,
+    images: [
+      { src:'images/bansuri/lavender-dieline.jpg', caption:'Lavender variant — full dieline layout', ar:'ar-portrait' },
+      { src:'images/bansuri/pineapple-dieline.jpg', caption:'Pineapple variant — full dieline layout', ar:'ar-portrait' },
+      { src:'images/bansuri/champa-dieline.jpg', caption:'Champa variant — full dieline layout', ar:'ar-portrait' },
+    ]
+  },
+
+  'utthan': {
+    title: 'Utthan Kranti Sansthan — Logo Redesign',
+    category: 'Branding · NGO Identity',
+    year: '2024', tools: 'Adobe Illustrator · Photoshop', type: 'Brand Identity',
+    brief: `Redesign the visual identity for Utthan Kranti Sansthan, an NGO working to uplift underprivileged communities in Bihar. The tagline "Life is a Battle" and mission "Towards a Brighter Future" needed to be captured in a mark that felt hopeful, grounded, and serious — not corporate, not clichéd.`,
+    approach: `The logo synthesises a lotus and a flame — two symbols that hold deep resonance in the Indian context. The lotus represents growth emerging from difficult conditions; the flame represents the relentless pursuit of a better future. The tagline "Towards a Brighter Future" arcs in a circular band around the emblem, while "Life is a Battle" anchors below. A mood board of cracked earth with a green shoot pushing through, hands holding light, and marigold fields established the emotional register: hardship and hope in the same frame. The colour palette was carefully considered: pure white (#FFFFFF) for clarity, warm cream (#F3EFE2) for approachability, deep teal (#002D3F) for gravitas, and amber (#F88D4B) for the flame and warmth. Typography was set in Droid Sans — clean, legible, without pretension. The identity was extended into a complete stationery suite and a range of branded merchandise including T-shirts and mugs.`,
+    outcome: `A complete NGO brand system: logo in light and dark versions, mood board, business card, formal letterhead (with registration numbers and contact details), colour palette and typography documentation, and merchandise mockups across T-shirt, mug, and stationery collection.`,
+    cols: 2,
+    images: [
+      { src:'images/utthan/final-logo.jpg', caption:'Final logo design with complete aesthetic', ar:'ar-landscape', wide:true },
+      { src:'images/utthan/mood-board.jpg', caption:'Mood board — earth, flame, resilience', ar:'ar-square', wide:true },
+      { src:'images/utthan/logo-dark.jpg', caption:'Logo on dark background', ar:'ar-landscape' },
+      { src:'images/utthan/business-card.jpg', caption:'Business card', ar:'ar-landscape' },
+      { src:'images/utthan/letterhead.jpg', caption:'Formal letterhead with registration details', ar:'ar-portrait', objectFit: "contain" },
+      { src:'images/utthan/merchandise.jpg', caption:'T-shirt, mug, and stationery mockups', ar:'ar-square' },
+      { src:'images/utthan/colour-type.jpg', caption:'Colour palette and Droid Sans typography spec', ar:'ar-wide', wide:true, objectFit: "contain" },
+    ]
+  },
+
+  'food-wastage': {
+    title: 'Food Wastage & Poverty — Comic Narrative',
+    category: 'Illustration · Sequential Art',
+    year: '2024', tools: 'Adobe Illustrator', type: 'Storyboard / Comic',
+    brief: `Create a sequential art narrative on the theme of food wastage and poverty for a communication design brief. The work needed to make the invisible — the casual, habitual food waste of the comfortable — visible and morally confronting, without resorting to sentimentality or polemic.`,
+    approach: `A 10-panel comic was developed following a single scene: a hollow-eyed child watches an affluent man at a food stall, gathers courage to ask for a morsel, gets dismissed ("Get lost, kid"), watches the same man call the food rubbish and leave without eating, then quietly contemplates scavenging from a nearby dustbin. The colour palette was deliberately desaturated and shadow-heavy — a muted world where warmth exists only where food is present. Character expressions carry the emotional weight; dialogue is kept to four lines total. Panel captions provide moral framing without over-explaining: "The excess of one becomes the deprivation of another, a stark illustration of society's indifference." The close-up in the final panel — the child crouched over discarded food — is rendered without caption, allowing the image to speak.`,
+    outcome: `A 10-panel illustrated comic strip that communicates structural food inequality through character, composition, and silence — a piece of design that works as social commentary as much as illustration.`,
+    cols: 2,
+    images: [
+      { src:'images/food-wastage/panel-01.jpg', caption:'Panel 1 — The child with hollow eyes sees food on display', ar:'ar-landscape', objectFit: "contain" },
+      { src:'images/food-wastage/panel-02.jpg', caption:'Panel 2 — The poor child approaches the big man', ar:'ar-landscape', objectFit: "contain" },
+      { src:'images/food-wastage/panel-03.jpg', caption:'Panel 3 — "Please sir, just a morsel"', ar:'ar-landscape', objectFit: "contain" },
+      { src:'images/food-wastage/panel-04.jpg', caption:'Panel 4 — "Get lost, kid"', ar:'ar-landscape', objectFit: "contain" },
+      { src:'images/food-wastage/panel-05.jpg', caption:'Panel 5 — "This food is rubbish. Let\'s find somewhere better."', ar:'ar-landscape', objectFit: "contain" },
+      { src:'images/food-wastage/panel-06.jpg', caption:'Panel 6 — Tears mingle with grime as he watches the affluent man feast', ar:'ar-landscape', objectFit: "contain" },
+      { src:'images/food-wastage/panel-07.jpg', caption:'Panel 7 — The excess of one becomes the deprivation of another', ar:'ar-landscape', objectFit: "contain" },
+      { src:'images/food-wastage/panel-08.jpg', caption:'Panel 8 — In desperate hunger, he thinks of eating from the dustbin', ar:'ar-landscape', objectFit: "contain" },
+      { src:'images/food-wastage/panel-09.jpg', caption:'Panel 9 — Alone, hunger claws at his stomach', ar:'ar-landscape', objectFit: "contain" },
+      { src:'images/food-wastage/panel-10.jpg', caption:'Panel 10 — In a world of plenty, forced to scavenge', ar:'ar-landscape', objectFit: "contain" },
+    ]
+  },
+
+  'zomato': {
+    title: '#MemoriesONAPlate — Zomato Campaign',
+    category: 'Advertising · Campaign',
+    year: '2024', tools: 'Adobe Illustrator · Photoshop', type: 'Advertising Campaign',
+    brief: `Design a Zomato advertising campaign that connects food ordering with human relationships — linking the act of sharing a meal to an emotional memory. The campaign needed to promote a 25% discount offer while feeling genuinely meaningful, not just promotional.`,
+    approach: `The campaign insight: every meal we remember, we remember with someone. Four distinct relationship-and-food pairings were identified, each with its own poster: "Catch the Heal, Share the Feel" (family healing, a bowl of comforting soup); "Split a Bite, Share a Fight" (sibling rivalry, a cone of chaat); "Light a Spark, Share a Start" (a first date over coffee); "Have a Pause, Share a Thought" (a quiet reflective moment with pav bhaji). Each poster uses a two-zone composition: the top carries a loose line-illustration silhouette of the relationship moment (rendered in Zomato's signature off-white on red), and the bottom features the food photographed on a clean surface. The hashtag #MemoriesONAPlate and the 25% offer tie all executions together. The full suite was produced in two formats — vertical portrait posters and square Instagram posts — for a total of 8 ad executions.`,
+    outcome: `4 campaign concepts across 2 formats = 8 final ad executions. A campaign that uses emotional specificity — not generic warmth — to make food ordering feel like a meaningful act, with the offer baked in as a natural reason to act now.`,
+    cols: 2,
+    images: [
+      { src:'images/zomato/poster-heal.jpg', caption:'Poster — "Catch the Heal, Share the Feel" (Soup)', ar:'ar-portrait', objectFit:"contain" },
+      { src:'images/zomato/poster-fight.jpg', caption:'Poster — "Split a Bite, Share a Fight" (Chaat)', ar:'ar-portrait', objectFit:"contain" },
+      { src:'images/zomato/poster-spark.jpg', caption:'Poster — "Light a Spark, Share a Start" (Coffee)', ar:'ar-portrait', objectFit:"contain" },
+      { src:'images/zomato/poster-pause.jpg', caption:'Poster — "Have a Pause, Share a Thought" (Pav Bhaji)', ar:'ar-portrait', objectFit:"contain" },
+      { src:'images/zomato/instagram-heal.jpg', caption:'Instagram — "Catch the Heal, Share the Feel"', ar:'ar-square' },
+      { src:'images/zomato/instagram-fight.jpg', caption:'Instagram — "Split a Bite, Share a Fight"', ar:'ar-square' },
+      { src:'images/zomato/instagram-spark.jpg', caption:'Instagram — "Light a Spark, Share a Start"', ar:'ar-square' },
+      { src:'images/zomato/instagram-pause.jpg', caption:'Instagram — "Have a Pause, Share a Thought"', ar:'ar-square' },
+      { src:'images/zomato/bus-stop-panel.jpg', caption:'Bus Stop Panel Installation', ar:'ar-landscape', objectFit:"contain", wide:true },
+    ]
+  },
+
+  'moon-cap': {
+    title: 'The Moon and the Cap — Storybook Illustration',
+    category: 'Illustration · Children\'s Book',
+    year: '2024', tools: 'Adobe Illustrator', type: 'Storybook Illustration',
+    brief: `Illustrate "The Moon and the Cap" written by Noni — a children's picture book following three young friends in an adventure involving a cap that keeps blowing away. The illustration style needed to be warm, accessible, and full of character for a young reader audience.`,
+    approach: `The process began with 8 rough storyboard panels in pencil to plan the narrative sequence and camera angles: children playing and running, the cap being snatched by wind, frantic searching, the cap lodging in a tree, the taller child attempting to reach it, expressions of panic and comedy, the moon appearing in a window, and a resolution. Working through the thumbnails first meant compositional decisions were made quickly, leaving full attention for character and colour in the final art. The three main characters were given distinct visual personalities — one with spiky hair and a star clip (yellow striped shirt), one taller and fair-haired who wears the cap (lavender shirt), and one smaller with a lollipop and pigtails (purple shirt). The final cover was rendered in full colour with a light watercolour wash blue sky, warm character skin tones, and a joyful, open composition.`,
+    outcome: `8 storyboard panels (pencil rough) and a fully rendered full-colour cover illustration. The visual language is warm, rounded, and immediately child-friendly without being saccharine.`,
+    cols: 2,
+    images: [
+      { src:'images/moon-cap/storyboard-01.jpg', caption:'Storyboard panel 1 — children playing', ar:'ar-landscape', objectFit:"contain"},
+      { src:'images/moon-cap/storyboard-02.jpg', caption:'Storyboard panel 2 — examining the cap', ar:'ar-landscape', objectFit:"contain"},
+      { src:'images/moon-cap/storyboard-03.jpg', caption:'Storyboard panel 3 — wind catches the cap', ar:'ar-landscape', objectFit:"contain"},
+      { src:'images/moon-cap/storyboard-04.jpg', caption:'Storyboard panel 4 — cap in the clouds/tree', ar:'ar-landscape', objectFit:"contain"},
+      { src:'images/moon-cap/storyboard-05.jpg', caption:'Storyboard panel 5 — trying to reach it', ar:'ar-landscape', objectFit:"contain"},
+      { src:'images/moon-cap/storyboard-06.jpg', caption:'Storyboard panel 6 — panic and distress', ar:'ar-landscape', objectFit:"contain"},
+      { src:'images/moon-cap/storyboard-07.jpg', caption:'Storyboard panel 7 — moonlight through window', ar:'ar-landscape', objectFit:"contain"},
+      { src:'images/moon-cap/storyboard-08.jpg', caption:'Storyboard panel 8 — resolution', ar:'ar-landscape', objectFit:"contain"},
+      { src:'images/moon-cap/final-cover.jpg', caption:'Final full-colour cover illustration', ar:'ar-landscape', objectFit:"contain", wide:true },
+    ]
+  },
+
+  'handwork': {
+    title: 'Handwork — Traditional Art Portfolio',
+    category: 'Traditional Art · Drawing',
+    year: '2023–2024', tools: 'Pencil · Charcoal · Watercolour · Ink · Scratchboard', type: 'Traditional Fine Art',
+    brief: `A personal body of traditional art practice that underpins all digital work. Rooted in observation and technique, these pieces represent the foundational craft from which the illustrative and design voice grows.`,
+    approach: `The collection spans multiple media, genres, and subjects. Pencil portraiture — a male subject resting his chin on a raised fist, and a soft female portrait with flowing hair — explores realistic likeness and tonal gradation. A Roman classical bust rendered in red chalk pays homage to academic drawing tradition. Anatomical figure sketches from multiple angles develop understanding of form and proportion in the human body. A sprawling cartoon character page — Doraemon, Shin-chan, Stitch, Snoopy, and dozens more — demonstrates range into stylised character work. A geometric facial planes study approaches the face as a constructive form rather than surface detail. A highly detailed charcoal botanical of a magnolia branch with leaves and berries shows command of texture and negative space. In colour work: scratchboard — a horse and a Kathakali dancer — uses white-on-black mark-making for maximum drama. Watercolour cityscapes include a warm study of a building facade and a delicate Thai pagoda. A charcoal still life with grapes, pomegranate, glass and vase demonstrates classical compositional control. Two ink-and-watercolour female portraits in Indian floral attire were developed in pencil first, then in full colour.`,
+    outcome: `A diverse and technically grounded portfolio of traditional work spanning realism, gesture drawing, botanical illustration, character art, and classical studies — demonstrating that the digital practice is built on a rigorous foundation.`,
+    cols: 3,
+    images: [
+      { src:'images/handwork/portrait-male.jpg', caption:'Pencil portrait — male subject', ar:'ar-portrait' },
+      { src:'images/handwork/portrait-female.jpg', caption:'Pencil portrait — female subject', ar:'ar-portrait' },
+      { src:'images/handwork/classical-bust.jpg', caption:'Classical Roman bust — red chalk', ar:'ar-portrait' },
+      { src:'images/handwork/cartoon-characters.jpg', caption:'Cartoon character studies — ink', ar:'ar-square', objectFit: "contain" },
+      { src:'images/handwork/facial-planes.jpg', caption:'Geometric facial planes study — pencil', ar:'ar-portrait' },
+      { src:'images/handwork/watercolour-pagoda.jpg', caption:'Watercolour — Hindu Temple Pagoda', ar:'ar-portrait' },
+      { src:'images/handwork/figure-anatomy.jpg', caption:'Figure and anatomy studies — pencil', ar:'ar-square', wide: true },
+      { src:'images/handwork/charcoal-kathakali.jpg', caption:'Charcoal — Kathakali dancer', ar:'ar-story', objectFit: "contain" },
+      { src:'images/handwork/charcoal-horse.jpg', caption:'Charcoal — horse', ar:'ar-square' },
+      { src:'images/handwork/watercolour-building.jpg', caption:'Watercolour cityscape — building facade', ar:'ar-landscape' },
+      { src:'images/handwork/botanical.jpg', caption:'Botanical study — charcoal', ar:'ar-4-3' },
+      { src:'images/handwork/still-life.jpg', caption:'Charcoal still life — fruits, vase, wine glass', ar:'ar-4-3', wide:true },
+      { src:'images/handwork/portrait-colour-01.jpg', caption:'Ink + watercolour portrait — Indian floral attire', ar:'ar-portrait' },
+      { src:'images/handwork/portrait-colour-02.jpg', caption:'Ink + watercolour portrait — colour version', ar:'ar-portrait' },
+    ]
+  }
+};
+
+/* ═══════════════ MODAL LOGIC ═══════════════ */
+const overlay  = document.getElementById('modalOverlay');
+const panel    = document.getElementById('modalPanel');
+const barLabel = document.getElementById('modalBarLabel');
+const catEl    = document.getElementById('modalCategory');
+const titleEl  = document.getElementById('modalTitle');
+const metaEl   = document.getElementById('modalMeta');
+const writeup  = document.getElementById('modalWriteup');
+const gallery  = document.getElementById('modalGallery');
+const closeBtn = document.getElementById('modalClose');
+
+function openModal(id) {
+  const p = PROJECTS[id];
+  if (!p) return;
+
+  // Populate header
+  barLabel.textContent = p.category;
+  catEl.textContent    = p.category;
+  titleEl.textContent  = p.title;
+  metaEl.innerHTML = `
+    <div class="meta-item"><div class="meta-label">Year</div><div class="meta-value">${p.year}</div></div>
+    <div class="meta-item"><div class="meta-label">Tools</div><div class="meta-value">${p.tools}</div></div>
+    <div class="meta-item"><div class="meta-label">Type</div><div class="meta-value">${p.type}</div></div>
+  `;
+
+  // Write-up
+  writeup.innerHTML = `
+    <div class="writeup-block"><p class="writeup-label">Brief</p><p class="writeup-text">${p.brief}</p></div>
+    <div class="writeup-block"><p class="writeup-label">Approach</p><p class="writeup-text">${p.approach}</p></div>
+    <div class="writeup-block"><p class="writeup-label">Outcome</p><p class="writeup-text">${p.outcome}</p></div>
+  `;
+
+  // Gallery
+  window.currentProjectImages = p.images;
+  const colClass = `cols-${p.cols || 2}`;
+  gallery.className = `gallery-grid ${colClass}`;
+  gallery.innerHTML = p.images.map((img, index) => `
+    <div class="gallery-item ${img.wide ? 'wide' : ''} ${img.ar || 'ar-landscape'}" onclick="openLightbox(${index})" style="cursor:zoom-in;">
+      <img src="${img.src}" alt="${img.caption}" style="object-fit: ${img.objectFit || 'cover'}; pointer-events:none;"
+           onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+      <div class="img-placeholder" style="display:none; pointer-events:none;">
+        <span class="placeholder-icon">🖼</span>
+        <span class="placeholder-path">${img.src}</span>
+      </div>
+      <span class="gallery-caption" style="pointer-events:none;">${img.caption}</span>
+    </div>
+  `).join('');
+
+  // Animate open
+  panel.scrollTop = 0;
+  document.body.style.overflow = 'hidden';
+  overlay.classList.add('open');
+  requestAnimationFrame(() => panel.classList.add('open'));
+}
+
+function closeModal() {
+  panel.classList.remove('open');
+  overlay.classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+// Card clicks
+document.querySelectorAll('.project-card').forEach(card => {
+  card.addEventListener('click', () => openModal(card.dataset.project));
+});
+
+// Close triggers
+closeBtn.addEventListener('click', closeModal);
+overlay.addEventListener('click', closeModal);
+document.addEventListener('keydown', e => { 
+  if (e.key === 'Escape') {
+    if (typeof lightboxOverlay !== 'undefined' && lightboxOverlay.classList.contains('open')) {
+      closeLightbox();
+    } else {
+      closeModal();
+    }
+  }
+  if (typeof lightboxOverlay !== 'undefined' && lightboxOverlay.classList.contains('open')) {
+    if (e.key === 'ArrowLeft') prevLightbox();
+    if (e.key === 'ArrowRight') nextLightbox();
+  }
+});
+
+/* ═══════════════ LIGHTBOX LOGIC ═══════════════ */
+const lightboxOverlay = document.getElementById('lightboxOverlay');
+const lightboxImg = document.getElementById('lightboxImage');
+const lightboxContainer = document.getElementById('lightboxImageContainer');
+const lightboxCaption = document.getElementById('lightboxCaption');
+let currentLightboxIndex = 0;
+
+let lbScale = 1;
+let lbPanX = 0;
+let lbPanY = 0;
+
+function openLightbox(index) {
+  currentLightboxIndex = index;
+  renderLightbox();
+  lightboxOverlay.classList.add('open');
+}
+
+function closeLightbox() {
+  lightboxOverlay.classList.remove('open');
+}
+
+function renderLightbox() {
+  if (!window.currentProjectImages) return;
+  const imgData = window.currentProjectImages[currentLightboxIndex];
+  lightboxImg.src = imgData.src;
+  lightboxImg.alt = imgData.caption;
+  lightboxCaption.textContent = imgData.caption;
+  resetTransform();
+}
+
+function nextLightbox() {
+  if (!window.currentProjectImages) return;
+  currentLightboxIndex = (currentLightboxIndex + 1) % window.currentProjectImages.length;
+  renderLightbox();
+}
+
+function prevLightbox() {
+  if (!window.currentProjectImages) return;
+  currentLightboxIndex = (currentLightboxIndex - 1 + window.currentProjectImages.length) % window.currentProjectImages.length;
+  renderLightbox();
+}
+
+document.getElementById('lightboxNext').addEventListener('click', nextLightbox);
+document.getElementById('lightboxPrev').addEventListener('click', prevLightbox);
+document.getElementById('lightboxClose').addEventListener('click', closeLightbox);
+document.getElementById('lightboxWrapper').addEventListener('click', e => {
+  if (e.target === document.getElementById('lightboxWrapper')) closeLightbox();
+});
+
+// Zoom & Pan
+function updateTransform(useTransition = false) {
+  if (useTransition) {
+    lightboxContainer.style.transition = 'transform 0.2s ease-out';
+  } else {
+    lightboxContainer.style.transition = 'none';
+  }
+  lightboxContainer.style.transform = `translate(${lbPanX}px, ${lbPanY}px) scale(${lbScale})`;
+}
+
+function resetTransform() {
+  lbScale = 1; lbPanX = 0; lbPanY = 0;
+  updateTransform(true);
+}
+
+// Wheel (Desktop)
+lightboxContainer.addEventListener('wheel', e => {
+  e.preventDefault();
+  const zoomFactor = 0.1;
+  const oldScale = lbScale;
+  lbScale += e.deltaY < 0 ? zoomFactor : -zoomFactor;
+  lbScale = Math.max(0.5, Math.min(lbScale, 5));
+  
+  if (lbScale === 1 && oldScale !== 1) {
+    lbPanX = 0; lbPanY = 0;
+  }
+  updateTransform(false);
+}, { passive: false });
+
+// Pan (Mouse & Touch)
+let isDragging = false;
+let startX, startY;
+
+const startDrag = (x, y) => {
+  if (lbScale <= 1) return;
+  isDragging = true;
+  startX = x - lbPanX;
+  startY = y - lbPanY;
+  lightboxContainer.classList.add('dragging');
+};
+const onDrag = (x, y) => {
+  if (!isDragging) return;
+  lbPanX = x - startX;
+  lbPanY = y - startY;
+  updateTransform(false);
+};
+const endDrag = () => {
+  isDragging = false;
+  lightboxContainer.classList.remove('dragging');
+};
+
+lightboxContainer.addEventListener('mousedown', e => { e.preventDefault(); startDrag(e.clientX, e.clientY); });
+window.addEventListener('mousemove', e => onDrag(e.clientX, e.clientY));
+window.addEventListener('mouseup', endDrag);
+
+// Pinch-to-zoom & Swipe pan (Touch devices)
+let initialPinchDist = null;
+let initialScale = 1;
+
+lightboxContainer.addEventListener('touchstart', e => {
+  if (e.touches.length === 1) {
+    startDrag(e.touches[0].clientX, e.touches[0].clientY);
+  } else if (e.touches.length === 2) {
+    isDragging = false;
+    lightboxContainer.classList.remove('dragging');
+    const dx = e.touches[0].clientX - e.touches[1].clientX;
+    const dy = e.touches[0].clientY - e.touches[1].clientY;
+    initialPinchDist = Math.sqrt(dx*dx + dy*dy);
+    initialScale = lbScale;
+  }
+}, { passive: false });
+
+window.addEventListener('touchmove', e => {
+  if (typeof lightboxOverlay !== 'undefined' && lightboxOverlay.classList.contains('open')) e.preventDefault(); // Prevent page scroll when lightbox is open
+  if (e.touches.length === 1) {
+    onDrag(e.touches[0].clientX, e.touches[0].clientY);
+  } else if (e.touches.length === 2 && initialPinchDist) {
+    const dx = e.touches[0].clientX - e.touches[1].clientX;
+    const dy = e.touches[0].clientY - e.touches[1].clientY;
+    const dist = Math.sqrt(dx*dx + dy*dy);
+    lbScale = initialScale * (dist / initialPinchDist);
+    lbScale = Math.max(0.5, Math.min(lbScale, 5));
+    if (lbScale === 1) { lbPanX = 0; lbPanY = 0; }
+    updateTransform(false);
+  }
+}, { passive: false });
+
+window.addEventListener('touchend', e => {
+  if (e.touches.length < 2) initialPinchDist = null;
+  if (e.touches.length === 0) endDrag();
+});
+
+/* ═══════════════ NAV SCROLL ═══════════════ */
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 40);
+}, { passive: true });
+
+/* ═══════════════ REVEAL ON SCROLL ═══════════════ */
+const revealObs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); revealObs.unobserve(e.target); } });
+}, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
+
+/* ═══════════════ CARD STAGGER REVEAL ═══════════════ */
+const cardObs = new IntersectionObserver(entries => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) {
+      setTimeout(() => e.target.classList.add('visible'), (i % 3) * 80);
+      cardObs.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+document.querySelectorAll('.project-card').forEach(c => cardObs.observe(c));
+
+/* ═══════════════ FILTER ═══════════════ */
+document.querySelectorAll('.filter-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const filter = btn.dataset.filter;
+    document.querySelectorAll('.project-card').forEach(card => {
+      const show = filter === 'all' || card.dataset.category === filter;
+      card.classList.toggle('hidden', !show);
+      if (show) {
+        card.classList.remove('visible');
+        requestAnimationFrame(() => requestAnimationFrame(() => card.classList.add('visible')));
+      }
+    });
+  });
+});
+
+/* ═══════════════ HERO PARALLAX ═══════════════ */
+const heroNum = document.querySelector('.hero-number');
+document.addEventListener('mousemove', e => {
+  if (!heroNum) return;
+  heroNum.style.transform = `translate(${(e.clientX/window.innerWidth - 0.5)*12}px, ${(e.clientY/window.innerHeight - 0.5)*8}px)`;
+}, { passive: true });
+</script>
+</body>
+</html>

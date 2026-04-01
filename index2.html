@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Akanksha Anand | Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #fcfcfc;
+            --text-main: #111111;
+            --text-muted: #666666;
+            --transition-slow: 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+            --transition-fast: 0.4s ease;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: 'Inter', sans-serif;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, .serif {
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        /* Subtle Scroll Reveal Animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity var(--transition-slow), transform var(--transition-slow);
+            will-change: opacity, transform;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Staggered delays for items in a grid */
+        .delay-1 { transition-delay: 0.1s; }
+        .delay-2 { transition-delay: 0.2s; }
+        .delay-3 { transition-delay: 0.3s; }
+
+        /* Image Hover Effects */
+        .project-tile {
+            cursor: pointer;
+            overflow: hidden;
+            group;
+        }
+        
+        .project-image-container {
+            overflow: hidden;
+        }
+
+        .project-image {
+            transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .project-tile:hover .project-image {
+            transform: scale(1.05);
+        }
+
+        /* View Transitions */
+        .view-section {
+            opacity: 1;
+            transition: opacity var(--transition-fast), visibility var(--transition-fast);
+        }
+
+        .view-section.hidden {
+            opacity: 0;
+            visibility: hidden;
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 0;
+            overflow: hidden;
+        }
+
+        /* Custom Scrollbar for elegance */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-color);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #d1d1d1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #a0a0a0;
+        }
+    </style>
+</head>
+<body class="selection:bg-black selection:text-white">
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full bg-[#fcfcfc]/90 backdrop-blur-sm z-50 py-6 px-8 md:px-16 flex justify-between items-center transition-all duration-300" id="navbar">
+        <a href="#" id="logo-btn" class="text-xl md:text-2xl serif tracking-widest font-semibold uppercase">Akanksha</a>
+        <div class="text-xs md:text-sm tracking-widest uppercase text-[var(--text-muted)]">
+            Design & Art
+        </div>
+    </nav>
+
+    <!-- Main Content Area (Home View) -->
+    <main id="home-view" class="view-section pt-32 pb-24">
+        
+        <!-- About Section -->
+        <section class="max-w-7xl mx-auto px-8 md:px-16 mb-40 reveal">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-12 md:gap-24 items-center">
+                <!-- Portrait -->
+                <div class="md:col-span-5 reveal delay-1">
+                    <div class="aspect-[4/5] overflow-hidden bg-gray-100 rounded-sm">
+                        <!-- Placeholder for the portrait from the PDF -->
+                        <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=2564&auto=format&fit=crop" alt="Akanksha Anand" class="w-full h-full object-cover grayscale opacity-90 hover:grayscale-0 transition-all duration-700">
+                    </div>
+                </div>
+                <!-- Writeup -->
+                <div class="md:col-span-7 reveal delay-2">
+                    <h1 class="text-5xl md:text-7xl font-light leading-tight mb-8">
+                        Understanding <br><span class="italic text-gray-500">patterns & people.</span>
+                    </h1>
+                    <div class="space-y-6 text-base md:text-lg font-light leading-relaxed text-[var(--text-muted)] max-w-xl">
+                        <p>
+                            I'm a multidisciplinary artist who loves exploring new ways to create. From traditional hand-made crafts to digital tools like Illustrator, Photoshop, and Figma, my journey has always been about understanding patterns and people.
+                        </p>
+                        <p>
+                            I'm seeking a deeper understanding of New Media and Interaction Design. I want to use my creative background to build digital experiences that feel simple, thoughtful, and deeply human. 
+                        </p>
+                        <p>
+                            I'm eager to keep learning, testing new ideas, and finding ways that technology can truly help us connect.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Work Classifications (Tiles) -->
+        <section class="max-w-7xl mx-auto px-8 md:px-16" id="work-grid">
+            <h2 class="text-xs tracking-widest uppercase text-gray-400 mb-12 border-b border-gray-200 pb-4 reveal">Selected Works</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-16 md:gap-y-32 md:gap-x-16" id="projects-container">
+                <!-- Projects will be injected here by JavaScript -->
+            </div>
+        </section>
+    </main>
+
+    <!-- Project Detail View (Work Template) -->
+    <main id="project-view" class="view-section hidden pt-32 pb-24 min-h-screen">
+        <div class="max-w-7xl mx-auto px-8 md:px-16">
+            
+            <button id="back-btn" class="group flex items-center space-x-2 text-sm uppercase tracking-widest text-gray-500 hover:text-black transition-colors mb-16">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="transform group-hover:-translate-x-1 transition-transform"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+                <span>Back to Work</span>
+            </button>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-24">
+                <!-- Project Context/Writeup -->
+                <div class="lg:col-span-4 order-2 lg:order-1 project-reveal">
+                    <div class="sticky top-40">
+                        <p id="detail-category" class="text-xs tracking-widest uppercase text-gray-400 mb-4"></p>
+                        <h1 id="detail-title" class="text-4xl md:text-5xl serif font-light leading-tight mb-8"></h1>
+                        <div id="detail-description" class="text-base font-light leading-relaxed text-[var(--text-muted)] space-y-4">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Main Project Imagery -->
+                <div class="lg:col-span-8 order-1 lg:order-2 space-y-12">
+                    <div class="aspect-[4/3] md:aspect-auto md:min-h-[70vh] w-full bg-gray-50 overflow-hidden project-reveal delay-1">
+                        <img id="detail-main-img" src="" alt="Project Image" class="w-full h-full object-cover">
+                    </div>
+                    
+                    <!-- Dynamic extra images could go here -->
+                    <div id="detail-extra-images" class="space-y-12 project-reveal delay-2">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="py-12 border-t border-gray-100 mt-24">
+        <div class="max-w-7xl mx-auto px-8 md:px-16 flex flex-col md:flex-row justify-between items-center text-xs tracking-widest uppercase text-gray-400">
+            <div>© 2026 Akanksha Anand</div>
+            <div class="mt-4 md:mt-0 space-x-6">
+                <a href="#" class="hover:text-black transition-colors">LinkedIn</a>
+                <a href="#" class="hover:text-black transition-colors">Behance</a>
+                <a href="#" class="hover:text-black transition-colors">Email</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Project Data based on the PDF Portfolio
+        const projects = [
+            {
+                id: 'chumbak',
+                title: 'Stop Walking Past It',
+                category: 'Advertising & Illustration',
+                thumbnail: 'https://images.unsplash.com/photo-1618220179428-22790b46a0eb?q=80&w=2000&auto=format&fit=crop', // Interior/Styling aesthetic placeholder
+                mainImg: 'https://images.unsplash.com/photo-1618220179428-22790b46a0eb?q=80&w=2000&auto=format&fit=crop',
+                description: `
+                    <p>A vibrant campaign for Chumbak focusing on home decor and styling forgotten spaces. The core message "Stop Walking Past It, Start Styling It" encourages users to bring personality to their environment.</p>
+                    <p>The project involved creating highly detailed, culturally rich illustrations for web banners, Instagram posts, and print advertisements, highlighting the timeless charm of handcrafted pieces like Kashmiri Wood Carving and Rajasthani Ceramics.</p>
+                `
+            },
+            {
+                id: 'dabba-garam',
+                title: 'Dabba Garam & Zomato',
+                category: 'UI/UX & Information Architecture',
+                thumbnail: 'https://images.unsplash.com/photo-1561070791-2526d30994b5?q=80&w=2000&auto=format&fit=crop', // App/Wireframe conceptual placeholder
+                mainImg: 'https://images.unsplash.com/photo-1561070791-2526d30994b5?q=80&w=2000&auto=format&fit=crop',
+                description: `
+                    <p>A comprehensive redesign of the information architecture and UI for food delivery applications, focusing on simplifying user journeys and enhancing accessibility.</p>
+                    <p>The project included competitive analysis, restructuring hierarchical navigation, and designing clean, intuitive interfaces for both mobile applications and web platforms. The goal was to make ordering "Ghar Jaisa Khana" seamless and delightful.</p>
+                `
+            },
+            {
+                id: 'powkie',
+                title: 'Powkie Brand Identity',
+                category: 'Brand Design',
+                thumbnail: 'https://images.unsplash.com/photo-1583337130417-3346a1be7dee?q=80&w=2000&auto=format&fit=crop', // Pet/Playful placeholder
+                mainImg: 'https://images.unsplash.com/photo-1583337130417-3346a1be7dee?q=80&w=2000&auto=format&fit=crop',
+                description: `
+                    <p>Brand identity creation derived from the root words "Paw" + "Pookie". Powkie is a vibrant, playful brand centered around pets and pet lovers.</p>
+                    <p>The design system includes custom typography, a cheerful color palette (purples, oranges, whites), and extensive merchandise application including collars, bowls, apparel, and tote bags.</p>
+                `
+            },
+            {
+                id: 'comic-strips',
+                title: 'Food Wastage & Poverty',
+                category: 'Social Awareness Design',
+                thumbnail: 'https://images.unsplash.com/photo-1580130043130-9b63484f9361?q=80&w=2000&auto=format&fit=crop', // Sketch/Art placeholder
+                mainImg: 'https://images.unsplash.com/photo-1580130043130-9b63484f9361?q=80&w=2000&auto=format&fit=crop',
+                description: `
+                    <p>A poignant comic strip series aimed at raising social awareness regarding food wastage and societal indifference.</p>
+                    <p>The illustrations use stark contrast and expressive character design to highlight the disparity between excess and deprivation, creating a compelling narrative that prompts viewers to reflect on their own habits.</p>
+                `
+            },
+            {
+                id: 'bansuri',
+                title: 'Bansuri & Utthan Kranti',
+                category: 'Packaging & Logo Redesign',
+                thumbnail: 'https://images.unsplash.com/photo-1606760227091-3dd870d97f1d?q=80&w=2000&auto=format&fit=crop', // Minimalist packaging placeholder
+                mainImg: 'https://images.unsplash.com/photo-1606760227091-3dd870d97f1d?q=80&w=2000&auto=format&fit=crop',
+                description: `
+                    <p>A dual project showcasing the ability to modernize traditional brands. For Bansuri, the packaging of traditional incense sticks was revitalized to appeal to contemporary aesthetics while maintaining cultural roots.</p>
+                    <p>For Utthan Kranti Sansthan and Khat, the logos were conceptually reimagined to communicate their core values—like merging the essence of an 'Indian Woman' with a 'Handloom' motif—into clean, scalable vector marks.</p>
+                `
+            },
+            {
+                id: 'handwork',
+                title: 'Traditional Explorations',
+                category: 'Crafts & Sketches',
+                thumbnail: 'https://images.unsplash.com/photo-1513364776144-60967b0f800f?q=80&w=2000&auto=format&fit=crop', // Art/Drawing placeholder
+                mainImg: 'https://images.unsplash.com/photo-1513364776144-60967b0f800f?q=80&w=2000&auto=format&fit=crop',
+                description: `
+                    <p>A collection of traditional hand-made crafts showcasing a fundamental understanding of form, shading, and material.</p>
+                    <p>This includes detailed charcoal portraits, anatomical studies, wireframe sculptures, embroidery, and clay modeling. These tactile experiences deeply inform my digital design sensibilities.</p>
+                `
+            }
+        ];
+
+        // DOM Elements
+        const projectsContainer = document.getElementById('projects-container');
+        const homeView = document.getElementById('home-view');
+        const projectView = document.getElementById('project-view');
+        const backBtn = document.getElementById('back-btn');
+        const logoBtn = document.getElementById('logo-btn');
+
+        // Render Projects in Home View
+        function renderProjects() {
+            projects.forEach((proj, index) => {
+                // Alternate large and slightly smaller images to create an organic grid feel
+                const isEven = index % 2 === 0;
+                const aspectClass = isEven ? 'aspect-[4/5]' : 'aspect-[3/4]';
+                const marginClass = isEven ? 'md:mt-0' : 'md:mt-24';
+                const delayClass = isEven ? 'delay-1' : 'delay-2';
+
+                const html = `
+                    <div class="project-tile group reveal ${marginClass} ${delayClass}" data-id="${proj.id}">
+                        <div class="${aspectClass} project-image-container bg-gray-100 mb-6">
+                            <img src="${proj.thumbnail}" alt="${proj.title}" class="project-image">
+                        </div>
+                        <div>
+                            <p class="text-[10px] tracking-[0.2em] uppercase text-gray-400 mb-2">${proj.category}</p>
+                            <h3 class="text-2xl serif group-hover:text-gray-500 transition-colors duration-300">${proj.title}</h3>
+                        </div>
+                    </div>
+                `;
+                projectsContainer.insertAdjacentHTML('beforeend', html);
+            });
+        }
+
+        // Open Project Detail
+        function openProject(id) {
+            const proj = projects.find(p => p.id === id);
+            if(!proj) return;
+
+            // Populate data
+            document.getElementById('detail-category').innerText = proj.category;
+            document.getElementById('detail-title').innerText = proj.title;
+            document.getElementById('detail-description').innerHTML = proj.description;
+            document.getElementById('detail-main-img').src = proj.mainImg;
+
+            // Reset animation states for project view elements
+            document.querySelectorAll('.project-reveal').forEach(el => {
+                el.classList.remove('active');
+                // Force reflow
+                void el.offsetWidth;
+            });
+
+            // Switch views
+            homeView.classList.add('hidden');
+            projectView.classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'instant' });
+
+            // Trigger animations in project view after a tiny delay
+            setTimeout(() => {
+                document.querySelectorAll('.project-reveal').forEach(el => el.classList.add('active'));
+            }, 50);
+        }
+
+        // Close Project Detail
+        function closeProject(e) {
+            if(e) e.preventDefault();
+            
+            projectView.classList.add('hidden');
+            homeView.classList.remove('hidden');
+            
+            // Re-trigger scroll animations for home view to ensure things are visible
+            setTimeout(() => observeElements(), 50);
+        }
+
+        // Intersection Observer for scroll animations
+        function observeElements() {
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.15
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                        observer.unobserve(entry.target); // Run once
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('.reveal, .project-reveal').forEach(el => {
+                observer.observe(el);
+            });
+        }
+
+        // Event Listeners Setup
+        function setupEventListeners() {
+            // Click on project tiles
+            projectsContainer.addEventListener('click', (e) => {
+                const tile = e.target.closest('.project-tile');
+                if (tile) {
+                    const id = tile.getAttribute('data-id');
+                    openProject(id);
+                }
+            });
+
+            // Back button
+            backBtn.addEventListener('click', closeProject);
+            
+            // Logo acts as home button
+            logoBtn.addEventListener('click', closeProject);
+
+            // Navbar hide/show on scroll
+            let lastScrollY = window.scrollY;
+            const navbar = document.getElementById('navbar');
+            
+            window.addEventListener('scroll', () => {
+                if(window.scrollY > 100) {
+                    if(window.scrollY > lastScrollY) {
+                        // Scrolling down
+                        navbar.style.transform = 'translateY(-100%)';
+                    } else {
+                        // Scrolling up
+                        navbar.style.transform = 'translateY(0)';
+                        navbar.style.backgroundColor = 'rgba(252, 252, 252, 0.95)';
+                    }
+                } else {
+                    navbar.style.transform = 'translateY(0)';
+                    navbar.style.backgroundColor = 'rgba(252, 252, 252, 0.9)';
+                }
+                lastScrollY = window.scrollY;
+            });
+        }
+
+        // Initialization
+        document.addEventListener('DOMContentLoaded', () => {
+            renderProjects();
+            setupEventListeners();
+            observeElements(); // Start scroll observer
+        });
+
+    </script>
+</body>
+</html>
